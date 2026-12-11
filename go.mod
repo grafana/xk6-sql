@@ -2,7 +2,7 @@ module github.com/grafana/xk6-sql
 
 go 1.26.0
 
-toolchain go1.26.11
+toolchain go1.27.5
 
 require (
 	github.com/grafana/sobek v0.0.0-20261105103427-a5b602015248
