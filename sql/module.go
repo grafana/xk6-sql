@@ -204,6 +204,12 @@ func (dbase *Database) query(ctx context.Context, query string, args ...any) ([]
 		result = append(result, data)
 	}
 
+	// Next returns false both at the end of the rows and when iterating failed,
+	// for example because the server failed the query while running it.
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
 	return result, nil
 }
 
